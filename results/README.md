@@ -83,5 +83,22 @@ previous-season baseline, a training-mean predictor, ordinary linear regression,
 and the method-specific candidates. Baselines repeated across methods are the
 same comparisons, not separate independent experiments.
 
-No winner is chosen from training errors. Extending validation to compare these
-saved candidates is the next step; the old progress-report results are preserved.
+No winner is chosen from training errors. The old progress-report results are
+preserved.
+
+## Final validation runs
+
+`validation/final_v1/` follows the same method/dataset folders as training. Each
+contains `metrics.csv`, `predictions.csv`, and `selection.json`. At the run level,
+`all_metrics.csv` records all 96 candidate/baseline comparisons, `comparison.csv`
+summarizes the best choice from each of the nine combinations, and
+`selection.json` records the overall validation-MSE selection and scope.
+
+All candidates predict the same 90 validation examples from target ending years
+2021-2023. Saved training weights and scaling values remain fixed. The original
+23-feature Ridge model with alpha 300 is still best by validation MSE in this
+experiment. Expanded features and engineered summaries did not improve MSE over
+it. These are validation selection results, not new test results.
+
+The progress-report test results remain unchanged. No final-version test
+evaluation was performed in this validation step.

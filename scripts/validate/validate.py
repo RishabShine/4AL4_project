@@ -1,4 +1,4 @@
-# Compare the saved progress-report candidates without changing their weights.
+# compare the saved progress-report candidates without changing their weights.
 """Compare the trained candidates on later seasons without refitting them.
 
 Run after train.py with: python3 scripts/validate/validate.py --run v1
@@ -14,7 +14,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-# The training helpers now live in the neighbouring train folder.
+# the training helpers now live in the neighbouring train folder.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "train"))
 from train import IDENTIFIER_COLUMNS, ROOT, TRAIN_FILE, evaluate
 
@@ -22,8 +22,8 @@ from train import IDENTIFIER_COLUMNS, ROOT, TRAIN_FILE, evaluate
 VALIDATION_FILE = ROOT / "data" / "preprocessed" / "validation.csv"
 
 
-def load_validation_data(bundle):
-    data = pd.read_csv(VALIDATION_FILE)
+def load_validation_data(bundle, validation_file=VALIDATION_FILE, train_file=TRAIN_FILE):
+    data = pd.read_csv(validation_file)
 
     # using the same feature columns and order that were used during training.
     X_validation = data[bundle["feature_columns"]]
@@ -38,7 +38,7 @@ def load_validation_data(bundle):
         raise ValueError("Validation data contains duplicate team-season examples.")
 
     # check the time boundary, using identifiers only, not training outcomes.
-    train_years = pd.read_csv(ROOT / "data" / "preprocessed" / "train.csv", usecols=["target_season"])
+    train_years = pd.read_csv(train_file, usecols=["target_season"])
     if data["target_season"].min() <= train_years["target_season"].max():
         raise ValueError("Validation target seasons must come after training seasons.")
 
@@ -66,7 +66,7 @@ def validate_candidates(models, X_validation, y_validation, predictions):
             **evaluate(y_validation, y_pred),
         })
 
-    # looking for lower MSE
+    # looking for lower mse
     results = pd.DataFrame(rows).sort_values("mse", kind="stable").reset_index(drop=True)
     return results, predictions
 

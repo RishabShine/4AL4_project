@@ -1,0 +1,27 @@
+{
+  "run": "final_v1",
+  "method": "lasso_l1",
+  "dataset": "trends",
+  "model": "lasso_alpha_0.03",
+  "alpha": 0.03,
+  "parameters": {
+    "alpha": 0.03,
+    "copy_X": true,
+    "fit_intercept": true,
+    "max_iter": 100000,
+    "positive": false,
+    "precompute": false,
+    "random_state": null,
+    "selection": "cyclic",
+    "tol": 1e-05,
+    "warm_start": false
+  },
+  "n_features": 50,
+  "selection_metric": "validation_mse",
+  "validation_mse": 0.013424559065396757,
+  "validation_mae": 0.09523576765595224,
+  "validation_examples": 90,
+  "model_file": "models/final_v1/lasso_l1/trends/training_candidates.joblib",
+  "model_file_sha256": "d849b48fc28f9a4057523981c05d4f8cdadde6f74deb1894c0effdf7d082e88b",
+  "validation_file_sha256": "7eec8bfaa0645b3969013e4c650ba608a55b494307bf3365fc5229e1b4ae6be0"
+}

@@ -1,0 +1,11 @@
+dataset,method,model,alpha,split,mse,mae,n_nonzero_features
+expanded,lasso_l1,lasso_alpha_0.03,0.03,validation,0.013436986910132896,0.09521500940458856,2.0
+expanded,lasso_l1,lasso_alpha_0.01,0.01,validation,0.014052683884993228,0.09668571758059935,5.0
+expanded,lasso_l1,lasso_alpha_0.003,0.003,validation,0.014304224066760258,0.09818937443402298,15.0
+expanded,lasso_l1,lasso_alpha_0.001,0.001,validation,0.014752047541193742,0.09990231088332552,25.0
+expanded,lasso_l1,lasso_alpha_0.0003,0.0003,validation,0.01501297162910192,0.1000439766532447,29.0
+expanded,lasso_l1,lasso_alpha_0.0001,0.0001,validation,0.01523633132853886,0.10034943908207108,35.0
+expanded,lasso_l1,linear_regression,,validation,0.015609036356734439,0.10118234861425432,
+expanded,lasso_l1,lasso_alpha_0.1,0.1,validation,0.01736990248451593,0.10826746610526704,1.0
+expanded,lasso_l1,training_mean_baseline,,validation,0.017459786126264136,0.10855917305204724,
+expanded,lasso_l1,previous_season_baseline,,validation,0.019276075977452182,0.10969191083941994,

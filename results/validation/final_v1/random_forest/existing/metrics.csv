@@ -1,0 +1,10 @@
+dataset,method,model,alpha,split,mse,mae,max_depth,min_samples_leaf,n_estimators
+existing,random_forest,forest_depth_10_leaf_10,,validation,0.014160115755619379,0.09915550000807707,10.0,10.0,200.0
+existing,random_forest,forest_depth_6_leaf_10,,validation,0.01416106813284646,0.09915339727723983,6.0,10.0,200.0
+existing,random_forest,linear_regression,,validation,0.014369424532204165,0.09863061247870285,,,
+existing,random_forest,forest_depth_3_leaf_10,,validation,0.014509039867437139,0.0999526189745518,3.0,10.0,200.0
+existing,random_forest,forest_depth_10_leaf_3,,validation,0.0145524932323961,0.10114382198488985,10.0,3.0,200.0
+existing,random_forest,forest_depth_3_leaf_3,,validation,0.01458278980981876,0.10047324880003031,3.0,3.0,200.0
+existing,random_forest,forest_depth_6_leaf_3,,validation,0.014612857605937977,0.10115218074613197,6.0,3.0,200.0
+existing,random_forest,training_mean_baseline,,validation,0.017459786126264136,0.10855917305204724,,,
+existing,random_forest,previous_season_baseline,,validation,0.019276075977452182,0.10969191083941994,,,

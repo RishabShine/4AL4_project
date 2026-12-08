@@ -1,0 +1,27 @@
+{
+  "run": "final_v1",
+  "method": "lasso_l1",
+  "dataset": "existing",
+  "model": "lasso_alpha_0.03",
+  "alpha": 0.03,
+  "parameters": {
+    "alpha": 0.03,
+    "copy_X": true,
+    "fit_intercept": true,
+    "max_iter": 100000,
+    "positive": false,
+    "precompute": false,
+    "random_state": null,
+    "selection": "cyclic",
+    "tol": 1e-05,
+    "warm_start": false
+  },
+  "n_features": 23,
+  "selection_metric": "validation_mse",
+  "validation_mse": 0.013243882001732916,
+  "validation_mae": 0.09469527806184316,
+  "validation_examples": 90,
+  "model_file": "models/final_v1/lasso_l1/existing/training_candidates.joblib",
+  "model_file_sha256": "8f3d31b3d770f694649da38bfee7ebccf0632254237a9ebd5063e0fcd4a66026",
+  "validation_file_sha256": "7f71d31ed5001db328dea1edf00239614de25ff85d2751126728e7b614415240"
+}

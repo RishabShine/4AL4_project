@@ -83,6 +83,34 @@ feature order, source-data checksum, candidate settings, and fitted pipelines.
 The model binaries are ignored by Git. Run names `v1` and `v2` still refer to the
 original progress-report experiments.
 
-The current validation and test scripts still handle the progress-report layout.
-They have not yet been extended to compare the nested final-training runs. No
-final-version model selection or test evaluation is part of this training step.
+## Final validation
+
+```bash
+python3 scripts/validate/validate_final.py --run final_v1
+```
+
+One validation script handles all three methods because the operation is the
+same: load a fitted pipeline, predict, and measure its errors. It reuses the
+progress-report validation helpers, which still support the original runs.
+
+By default, it compares all nine method-dataset combinations. Narrow the scope
+with `--methods ridge_l2 lasso_l1` or `--datasets existing expanded` if needed.
+Each model uses its own saved feature order and the matching validation CSV.
+The script checks the training-data checksum, chronological boundary, and that
+the validation examples and labels agree across comparisons. No fitting occurs.
+
+Each combination saves metrics, predictions, and its best selection under
+`results/validation/final_v1/<method>/<dataset>/`. The run-level folder contains:
+
+- `all_metrics.csv`: every candidate's validation MSE and MAE, with its settings.
+- `comparison.csv`: the best choice from each method-dataset combination.
+- `selection.json`: the lowest-MSE choice across the requested comparison scope.
+
+Baselines are allowed to win. Repeated baseline rows are the same comparisons,
+not independent experiments. Exact MSE ties retain the original evaluation order.
+Rerunning validation replaces the outputs for that requested scope without
+changing saved models. A narrowed run-level summary describes only its recorded
+scope; it does not imply comparison with combinations that were excluded.
+
+The test script still handles the progress-report layout. Final-version test
+evaluation has not been added or run at this step.

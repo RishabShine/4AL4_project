@@ -1,0 +1,14 @@
+dataset,method,model,alpha,split,mse,mae
+expanded,ridge_l2,ridge_alpha_1000,1000.0,validation,0.013068302776293545,0.09413797011920833
+expanded,ridge_l2,ridge_alpha_300,300.0,validation,0.013473546136729343,0.09665944721473838
+expanded,ridge_l2,ridge_alpha_3000,3000.0,validation,0.013823141137468352,0.0960932060828702
+expanded,ridge_l2,ridge_alpha_100,100.0,validation,0.014095278623131067,0.09831639812412829
+expanded,ridge_l2,ridge_alpha_10,10.0,validation,0.014861333796534431,0.09985796473317861
+expanded,ridge_l2,ridge_alpha_1,1.0,validation,0.015288972449256685,0.10022996313917246
+expanded,ridge_l2,ridge_alpha_0.01,0.01,validation,0.015296917101490996,0.09989888457980567
+expanded,ridge_l2,ridge_alpha_0.1,0.1,validation,0.015322209077649498,0.10001961392062599
+expanded,ridge_l2,ridge_alpha_10000,10000.0,validation,0.015508848149724006,0.10222324075601137
+expanded,ridge_l2,linear_regression,,validation,0.015609036356734439,0.10118234861425432
+expanded,ridge_l2,ridge_alpha_100000,100000.0,validation,0.017187887049710998,0.10768149140131977
+expanded,ridge_l2,training_mean_baseline,,validation,0.017459786126264136,0.10855917305204724
+expanded,ridge_l2,previous_season_baseline,,validation,0.019276075977452182,0.10969191083941994
