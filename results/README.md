@@ -102,3 +102,23 @@ it. These are validation selection results, not new test results.
 
 The progress-report test results remain unchanged. No final-version test
 evaluation was performed in this validation step.
+
+## Final test comparisons
+
+`test/final_v1/` evaluates the nine candidates selected by validation and their
+simple/trained baselines on the same 90 test examples. Each method/dataset folder
+contains `metrics.csv`, `predictions.csv`, and `evaluation.json`. Metrics are MSE,
+MAE, RMSE, and RSS. The selected model's signed and absolute errors are saved
+alongside predictions for error analysis. No weights or scaling values are refit.
+
+At the run level, `comparison.csv` shows the nine candidates' validation and test
+metrics, with an `is_validation_selected` flag. `all_metrics.csv` contains all 36
+rows including repeated baselines. `evaluation.json` retains the original
+validation-based choice rather than creating a test-based selection.
+
+The original Ridge model (alpha 300, existing features) remains the validation
+choice and has the lowest test MSE among the nine method-specific candidates.
+Ordinary linear regression with existing features has slightly lower test MSE
+than this Ridge model despite its worse validation MSE. This difference should
+be reported, not used to change the prior selection or discard the baseline.
+The progress-report test CSVs remain unchanged.

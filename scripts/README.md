@@ -112,5 +112,31 @@ Rerunning validation replaces the outputs for that requested scope without
 changing saved models. A narrowed run-level summary describes only its recorded
 scope; it does not imply comparison with combinations that were excluded.
 
-The test script still handles the progress-report layout. Final-version test
-evaluation has not been added or run at this step.
+## Final test comparisons
+
+```bash
+python3 scripts/test/test_final.py --run final_v1
+```
+
+`test.py` still supports the original progress-report experiments. The secondary
+`test_final.py` reads the overall validation selection and its recorded comparison
+scope. For each method-dataset combination in that scope, it evaluates only the
+candidate already chosen by validation, plus the previous-season, training-mean,
+and ordinary linear-regression baselines. It does not search all alphas on test.
+
+The saved pipelines are used without refitting. Checksums detect changed model,
+training, or validation files, and all comparisons must use the same test
+examples and labels. Each folder under
+`results/test/final_v1/<method>/<dataset>/` contains metrics, predictions, and
+evaluation metadata. Predictions include `selected_error` (prediction minus
+actual win percentage) and `selected_abs_error` for subsequent error analysis.
+
+The run-level `comparison.csv` places validation and test scores side by side
+and flags the overall validation-selected model. `all_metrics.csv` also includes
+the baselines. `evaluation.json` preserves the validation choice and scope.
+No new winner is selected from test scores; the comparison stays ordered by
+validation MSE. Rerunning replaces only this run's test outputs.
+
+The same historical test seasons were already examined for the progress report.
+These final comparisons should be described with that history, and should not
+be used to repeatedly tune the model against test outcomes.

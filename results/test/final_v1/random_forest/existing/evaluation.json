@@ -1,0 +1,40 @@
+{
+  "run": "final_v1",
+  "method": "random_forest",
+  "dataset": "existing",
+  "selected_model": "forest_depth_10_leaf_10",
+  "alpha": null,
+  "parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 10,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 10,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 200,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "n_features": 23,
+  "selection_source": "validation_mse",
+  "validation_mse": 0.014160115755619379,
+  "validation_mae": 0.09915550000807707,
+  "refitted": false,
+  "test_examples": 90,
+  "test_target_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "model_file_sha256": "cb49fa0aa8bf9b94d5f38cdfa403e37666889a3ba7256427049e0b58e3c9b4a0",
+  "validation_selection_sha256": "d2de553447a03849e5664241f5423ff3ca7defac6f0512802abab5441bc1c04a",
+  "test_file_sha256": "e84444bd42586346061bef1730fc01971c49d729a6ed230464768d92597210c8"
+}

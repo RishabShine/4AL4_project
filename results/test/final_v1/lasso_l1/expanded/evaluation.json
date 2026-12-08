@@ -1,0 +1,33 @@
+{
+  "run": "final_v1",
+  "method": "lasso_l1",
+  "dataset": "expanded",
+  "selected_model": "lasso_alpha_0.03",
+  "alpha": 0.03,
+  "parameters": {
+    "alpha": 0.03,
+    "copy_X": true,
+    "fit_intercept": true,
+    "max_iter": 100000,
+    "positive": false,
+    "precompute": false,
+    "random_state": null,
+    "selection": "cyclic",
+    "tol": 1e-05,
+    "warm_start": false
+  },
+  "n_features": 41,
+  "selection_source": "validation_mse",
+  "validation_mse": 0.013436986910132896,
+  "validation_mae": 0.09521500940458856,
+  "refitted": false,
+  "test_examples": 90,
+  "test_target_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "model_file_sha256": "237aed8071d1deecbe715aa3adc822bb37b4e78cf8e540d6df7091829e7d6165",
+  "validation_selection_sha256": "84251480342ee191b108eca1fb554eef10b9d86f47561b893d5fd2d2f0bf9064",
+  "test_file_sha256": "6642fed76c79289e8b4cc57d8f4e757873c74b287281abdf93bc66df099c9fcf"
+}

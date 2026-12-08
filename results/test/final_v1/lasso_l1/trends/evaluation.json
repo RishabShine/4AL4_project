@@ -1,0 +1,33 @@
+{
+  "run": "final_v1",
+  "method": "lasso_l1",
+  "dataset": "trends",
+  "selected_model": "lasso_alpha_0.03",
+  "alpha": 0.03,
+  "parameters": {
+    "alpha": 0.03,
+    "copy_X": true,
+    "fit_intercept": true,
+    "max_iter": 100000,
+    "positive": false,
+    "precompute": false,
+    "random_state": null,
+    "selection": "cyclic",
+    "tol": 1e-05,
+    "warm_start": false
+  },
+  "n_features": 50,
+  "selection_source": "validation_mse",
+  "validation_mse": 0.013424559065396757,
+  "validation_mae": 0.09523576765595224,
+  "refitted": false,
+  "test_examples": 90,
+  "test_target_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "model_file_sha256": "d849b48fc28f9a4057523981c05d4f8cdadde6f74deb1894c0effdf7d082e88b",
+  "validation_selection_sha256": "9ae1042350906e05c82f3ef6dd0fc6ef947390b587b8a222165e17d2b6672375",
+  "test_file_sha256": "c7f9f102a0d5563a66265f8bce9a5746baabe9a305ce3c477315423d257fb954"
+}

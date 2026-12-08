@@ -1,4 +1,4 @@
-# Evaluate the chosen progress-report model and baselines without refitting.
+# evaluate the chosen progress-report model and baselines without refitting.
 """Evaluate the validation-selected model without changing its weights.
 
 Run with: python3 scripts/test/test.py --run v2
@@ -14,7 +14,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-# The training helpers now live in the neighbouring train folder.
+# the training helpers now live in the neighbouring train folder.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "train"))
 from train import IDENTIFIER_COLUMNS, ROOT, TRAIN_FILE, evaluate
 
@@ -23,8 +23,8 @@ TEST_FILE = ROOT / "data" / "preprocessed" / "test.csv"
 VALIDATION_FILE = ROOT / "data" / "preprocessed" / "validation.csv"
 
 
-def load_test_data(bundle):
-    data = pd.read_csv(TEST_FILE)
+def load_test_data(bundle, test_file=TEST_FILE, validation_file=VALIDATION_FILE):
+    data = pd.read_csv(test_file)
     X_test = data[bundle["feature_columns"]]
     y_test = data[bundle["target_column"]]
     if data.empty or not np.isfinite(X_test.to_numpy(dtype=float)).all():
@@ -33,7 +33,7 @@ def load_test_data(bundle):
         raise ValueError("Test targets must be finite and between 0 and 1.")
     if data.duplicated(["team_id", "target_season"]).any():
         raise ValueError("Test data contains duplicate team-season examples.")
-    validation_years = pd.read_csv(VALIDATION_FILE, usecols=["target_season"])
+    validation_years = pd.read_csv(validation_file, usecols=["target_season"])
     if data["target_season"].min() <= validation_years["target_season"].max():
         raise ValueError("Test target seasons must come after validation seasons.")
 
@@ -41,11 +41,13 @@ def load_test_data(bundle):
     return X_test, y_test, predictions
 
 
-def test_selected_model(bundle, selected_name, X_test, y_test, predictions):
+def test_selected_model(bundle, selected_name, X_test, y_test, predictions, include_linear=False):
     predictions["previous_season_baseline"] = X_test["win_pct_lag1"]
     names = ["previous_season_baseline"]
     if "training_mean_baseline" in bundle["models"]:
         names.append("training_mean_baseline")
+    if include_linear and "linear_regression" in bundle["models"]:
+        names.append("linear_regression")
     if selected_name not in names:
         names.append(selected_name)
 
