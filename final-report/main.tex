@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+
+% Change "review" to "final" to generate the final (sometimes called camera-ready) version.
+% Change to "preprint" to generate a non-anonymous version with page numbers.
+\usepackage[]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
+\usepackage[T1]{fontenc}
+% For Vietnamese characters
+% \usepackage[T5]{fontenc}
+% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
+
+% This assumes your files are encoded as UTF8
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+% If the title and author information does not fit in the area allocated, uncomment the following
+%
+%\setlength\titlebox{<dim>}
+%
+% and set <dim> to something 5cm or larger.
+
+\usepackage{xurl} % For URL formatting
+\usepackage{float} % To orient table
+
+\title{Group 23 Final Report:\\Predicting NBA Teams' Season Win Rate}
+
+
+\author{Evan Burlaca, Rishab Shine \\
+  \texttt{\{burlacae,shiner\}@mcmaster.ca} }
+
+%\author{
+%  \textbf{First Author\textsuperscript{1}},
+%  \textbf{Second Author\textsuperscript{1,2}},
+%  \textbf{Third T. Author\textsuperscript{1}},
+%  \textbf{Fourth Author\textsuperscript{1}},
+%\\
+%  \textbf{Fifth Author\textsuperscript{1,2}},
+%  \textbf{Sixth Author\textsuperscript{1}},
+%  \textbf{Seventh Author\textsuperscript{1}},
+%  \textbf{Eighth Author \textsuperscript{1,2,3,4}},
+%\\
+%  \textbf{Ninth Author\textsuperscript{1}},
+%  \textbf{Tenth Author\textsuperscript{1}},
+%  \textbf{Eleventh E. Author\textsuperscript{1,2,3,4,5}},
+%  \textbf{Twelfth Author\textsuperscript{1}},
+%\\
+%  \textbf{Thirteenth Author\textsuperscript{3}},
+%  \textbf{Fourteenth F. Author\textsuperscript{2,4}},
+%  \textbf{Fifteenth Author\textsuperscript{1}},
+%  \textbf{Sixteenth Author\textsuperscript{1}},
+%\\
+%  \textbf{Seventeenth S. Author\textsuperscript{4,5}},
+%  \textbf{Eighteenth Author\textsuperscript{3,4}},
+%  \textbf{Nineteenth N. Author\textsuperscript{2,5}},
+%  \textbf{Twentieth Author\textsuperscript{1}}
+%\\
+%\\
+%  \textsuperscript{1}Affiliation 1,
+%  \textsuperscript{2}Affiliation 2,
+%  \textsuperscript{3}Affiliation 3,
+%  \textsuperscript{4}Affiliation 4,
+%  \textsuperscript{5}Affiliation 5
+%\\
+%  \small{
+%    \textbf{Correspondence:} \href{mailto:email@domain}{email@domain}
+%  }
+%}
+
+\begin{document}
+\maketitle
+% \begin{abstract}
+% \end{abstract}
+
+\section{Introduction}
+
+The goal of this project is to develop a machine learning model that predicts an NBA team's performance in an upcoming season using the previous three years of historical team performance. Rather than treating each team's season singularly, the model uses historical results and efficiency statistics to represent improvement, decline, and consistency. The target is the upcoming season's win percentage, making this a supervised regression task. All model inputs must be available before that target season begins.
+
+Predicting future team performance is relevant to sports analysis and preseason forecasting. It is also difficult because past performance cannot fully describe future player availability, roster changes, or other developments. The final project investigates whether expanded historical features and alternative course-aligned models improve on a simple previous-season prediction and the progress-report Ridge model. Individual player and preseason roster features remain outside the implemented scope.
+
+% final draft: verify this retained discussion and add enough published studies.
+\section{Related Works}
+
+%Here, talk about the related work you encountered for your approach. Cite at least 5 references. Refer to item 2. No one has done exactly your task? Write about the most similar thing you can find. This should be around 0.25-0.5 pages.
+
+Many independent researchers and sports betting industry monoliths have invested millions of dollars into producing machine learning models capable of predicting NBA season outcomes. Some of these models are listed below.
+\medskip
+
+1)  Kishore Annambhotla released a breakdown of his simple singular NBA game prediction ML model in 2025. \citep{Annambhotla2025}. Annambhotla utilized the random forest classifier algorithm trained on 6 years of historical NBA team statistics to predict the winner of any given NBA match. His final model hovered around  80\% accuracy.
+\medskip
+
+2)  Jonah Mergler utilized 20 years of NBA team statistics to produce a classification model capable of predicting the next NBA season winner with an accuracy of a whopping 75\% on test data. \citep{Mergler2025}. Mergler "employed supervised learning techniques such as logistic regressions, LDA, QDA, KNN, random forests, gradient boosting, bagging and support vector machines" to classify potential champions. Ultimately Mergler's model predicted 3 NBA teams to be most likely to win the proceeding 2025 NBA championship. One of Mergler's predicted teams, the Oklahoma City Thunder, ended up victorious.
+\medskip
+
+3)  Teno Gonzalez Dos Santos and 3 other analysts conducted a variety of machine learning approaches in an attempt to predict game outcomes. \citep{GonzalezDosSantos2022}. Some of the methods they used included the Naive Bayes-based method (67\% accuracy), neural networks (74\% accuracy), maximum entropy principle-based approach(74\% accuracy), and more. They found that "the most
+significant feature influencing game outcome was deemed to be defensive rebounds. Other important factors were three-point percentage, free throws made, and total rebounds.".
+
+These findings were taken into account when formulating the dataset and conducting feature engineering.
+\medskip
+
+4)  In 2020, Cal Reynolds employed four different machine learning techniques to discover which technique produced the most accurate NBA win rate predictions for the 2021 NBA season. \citep{Reynolds2021}. Cal Reynolds tested:
+\begin{itemize}
+\item Linear Regression on a 2000-2020 Dataset
+\item Linear Regression on a 2010-2020 Dataset
+\item Neural Networks on a 2000-2020 Dataset
+\item Neural Networks on a 2010-2020 Dataset
+\end{itemize}
+The best performing model ended up being the linear regression model trained on the 2000-2020 dataset, with linear regression performed on the 2010-2020 dataset showing very similar performance.
+\medskip
+
+5)  In 2021, Christophe Brown attempted to employ Support Vector Machine models to predict NBA game outcomes. \citep{Brown2022}. Brown considered only team data, and produced a model that correctly predicted NBA games only 58.42\% of the time in the 2021-22 NBA season.
+\medskip
+
+Apart from the independent analysts noted above, there are hundreds of sports betting companies that invest millions of dollars into extremely complex machine learning NBA prediction models. Unfortunately most of these companies do not reveal their machine learning model techniques to the public.
+
+
+
+
+\section{Dataset}
+
+The dataset used to train, validate, and test the models is the NBA Stats (1947–present) dataset published by Sumitro Datta on Kaggle. It contains regular season statistics collected from Basketball-Reference and includes 22 CSV files covering team and player statistics, season totals, and per-game, per-possession, and per-minute measures.
+
+Team Summaries.csv continues to be used, the same source used for the progress report. Each raw row describes one team during one season and includes its wins, losses, ratings, shooting efficiency, and other statistics. For the final submission, the features extracted from this file were expanded rather than introducing a completely new data source. Individual player statistics and preseason roster changes are not included in the implemented models.
+
+Preprocessing retains NBA teams from seasons ending in 2005 through 2026, corresponding to 2004–05 through 2025–26. The source labels seasons by their ending year. League average records, ABA and BAA records, and the incomplete 2026–27 season are all excluded. Relevant columns are converted to numeric values, win/loss records are checked, and duplicate team-season records are rejected. Team abbreviations are mapped across modern moves and name changes so that organizations such as New Jersey/Brooklyn maintain connected histories.
+
+After filtering, 660 team-season records remain: 30 teams across 22 seasons. Win percentage is calculated as wins divided by wins plus losses. Using actual games played accommodates shortened seasons without assuming every team played 82 games. No manual annotation is required because completed-season records provide the labels.
+
+Each model ready observation represents one team entering a target season. Its inputs describe the three immediately preceding completed seasons, while its label is the actual win percentage in the target season. For example, predicting 2023–24 uses historical statistics from 2020–21 through 2022–23. The scripts check that these historical seasons are consecutive.
+
+The first three seasons provide historical context but cannot themselves form complete prediction examples. Removing these 90 warm up records leaves 570 labelled examples. No additional examples were removed for missing required feature values in the selected snapshot. Missing values are not assumed and observations are not augmented.
+
+The three final dataset versions contain 23, 41, and 50 features. Each uses the same examples, labels, ordering, and chronological splits. Team identifiers and target years are retained for identification and analysis but excluded from numerical model inputs.
+
+\section{Features and Inputs}
+
+The features describe historical information available before the target season begins. The three nested feature sets are compared to investigate whether additional statistics and explicit historical summaries improve predictions. The historical window remains three seasons in every experiment.
+
+The existing feature set preserves the 23 inputs used in the progress report. It contains win percentage, offensive rating, defensive rating, effective field-goal percentage, turnover percentage, offensive rebounding percentage, and defensive rebounding percentage from each of the three previous seasons. These seven statistics produce 21 historical inputs. The most recent year-to-year changes in win percentage and net rating are retained, bringing the total to 23 features.
+
+These inputs describe previous success, offensive and defensive efficiency, possession related performance, and recent improvement or decline. The suffixes \texttt{lag1}, \texttt{lag2}, and \texttt{lag3} identify the previous season, two seasons earlier, and three seasons earlier.
+
+The expanded feature set adds six statistics from each historical season: Simple Rating System (SRS), pace, three-point attempt rate, free throws made per field-goal attempt, opponent effective field-goal percentage, and opponent turnover percentage. This adds 18 inputs, bringing the total to 41.
+
+These variables broaden the description of team performance. SRS provides a schedule adjusted performance measure, pace describes playing tempo, and three-point attempt rate describes shot selection. Free throws made per field-goal attempt represents scoring from free throws relative to field-goal attempts. Opponent shooting efficiency and turnover percentage provide additional descriptions of defensive performance. Since some information overlaps with existing ratings, its usefulness is tested rather than assuming that additional features will improve accuracy.
+
+The third feature set retains the expanded inputs and adds three historical summaries for each of win percentage, net rating, and SRS: a three-season mean, slope, and standard deviation. For a statistic $x$, these are:
+
+\[
+\text{Mean}=\frac{x_{t-1}+x_{t-2}+x_{t-3}}{3}
+\]
+
+\[
+\text{Slope}=\frac{x_{t-1}-x_{t-3}}{2}
+\]
+
+\[
+\text{Standard deviation}=\sqrt{\frac{1}{3}\sum_{k=1}^{3}(x_{t-k}-\bar{x})^2}
+\]
+
+The mean represents sustained performance, the slope describes average annual improvement or decline, and the standard deviation describes consistency. These nine engineered features bring the total to 50.
+
+Means and slopes largely summarize information already represented in the historical inputs. Standard deviations provide nonlinear descriptions of variation. Comparing this version with the expanded set tests whether making these summaries explicit helps the models. These are team performance features, not measurements of preseason roster strength changes.
+
+Separate correlation based feature elimination procedures were not performed. Instead, feature selection was investigated through the input set comparisons and LASSO’s ability to set coefficients to zero. The validation selected LASSO models retained 1, 2, and 3 nonzero coefficients for the existing, expanded, and historical summary sets, respectively. These counts reflect selection under a particular penalty and do not establish that excluded statistics have no predictive value.
+
+\section{Implementation}
+
+The implementation uses Python and scikit-learn to train the regression models. The code is separated into preprocessing, training, validation, and testing scripts so that each stage has a distinct role and corresponding output files. Shared loading and metric functions keep the experiments consistent, while separate training scripts implement Ridge, LASSO, and Random Forest. Each method is trained using all three feature sets, producing nine method–dataset experiments.
+
+The original CSV file is stored in \path{data/raw/}, and the processed datasets are stored under \path{data/preprocessed/} in the \texttt{existing}, \texttt{expanded}, and \texttt{trends} subfolders. Scripts are grouped by stage under \path{scripts/preprocess/}, \path{scripts/train/}, \path{scripts/validate/}, and \path{scripts/test/}. Results are organized by stage, experiment run, method, and dataset. For example, \path{results/validation/final_v1/ridge_l2/expanded/} contains validation outputs for Ridge using the expanded dataset. Training saves \texttt{metrics.csv} and \texttt{config.json}; validation saves \texttt{metrics.csv}, \texttt{predictions.csv}, and \texttt{selection.json}; and testing saves \texttt{metrics.csv}, \texttt{predictions.csv}, and \texttt{evaluation.json}. Run-level comparison tables are stored alongside the method subfolders, while fitted pipelines are saved under corresponding paths such as \path{models/final_v1/ridge_l2/expanded/}.
+
+Ordinary linear regression provides an initial trained comparison, and Ridge remains the primary approach. Both predict win percentage as a weighted combination of the inputs plus an intercept:
+
+\[
+\hat{y}_i=b+\sum_{j=1}^{p}w_jz_{ij}
+\]
+
+Here, $p$ is 23, 41, or 50, depending on the feature set. Ordinary regression minimizes the residual sum of squares:
+
+\[
+\operatorname{RSS}=\sum_{i=1}^{n}(y_i-\hat{y}_i)^2
+\]
+
+Ridge minimizes:
+
+\[
+\operatorname{RSS}+\alpha\sum_{j=1}^{p}w_j^2
+\]
+
+The additional L2 penalty discourages large coefficients. This is useful because several basketball statistics contain overlapping information, and measurements across consecutive seasons may also be correlated. Larger $\alpha$ values impose stronger regularization. Scikit-learn handles the numerical linear-algebra solution; the code does not manually implement gradient descent.
+
+Before fitting linear regression, Ridge, or LASSO, the inputs are standardized using \texttt{StandardScaler}. Each feature is transformed using its training set mean and standard deviation. This matters because features such as win percentage and offensive rating have different numerical scales. The scaler and estimator are combined in a \texttt{Pipeline} so that validation and test inputs use the saved training scaling values.
+
+LASSO provides an L1-regularized comparison and can set coefficients exactly to zero. Its scikit-learn objective is:
+
+\[
+\frac{1}{2n}\operatorname{RSS}+\alpha\sum_{j=1}^{p}|w_j|
+\]
+
+Because its objective is normalized differently from Ridge’s, the same numerical $\alpha$ does not represent the same regularization strength. LASSO uses coordinate descent, with a maximum of 100,000 iterations and a tolerance of $10^{-5}$.
+
+The initial progress report Ridge experiment tested alphas of 0.01, 0.1, 1, 10, 100, and 1000. Validation selected the upper boundary, so the search was broadened to include 300, 3000, 10000, and 100000. This selected $\alpha$ 300. The final Ridge experiments retain all ten settings for each feature set. LASSO separately tests seven alphas between 0.0001 and 0.1.
+
+Random Forest investigates whether nonlinear relationships and interactions improve predictions. Each candidate averages 200 regression trees trained on bootstrap samples. Trees use greedy splits that reduce squared error impurity, with mean outcomes providing leaf predictions. The maximum depths of 3, 6, and 10 and minimum leaf sizes of 3 and 10 are compared, producing six configurations per feature set. The random seed is fixed at 42. Tree inputs are not standardized because their splitting process does not require comparable feature scales.
+
+Three baselines are included. The previous-season baseline repeats each team’s most recent win percentage. The constant baseline predicts the training-label mean, approximately 0.4996. Ordinary linear regression is fitted separately for each feature set and provides a trained comparison without regularization.
+
+Each candidate is fitted only on the 390 training examples. Training MSE and MAE are recorded as diagnostics rather than selection criteria. Validation evaluates the saved candidates and selects using validation MSE. Testing evaluates the candidates already chosen by validation.
+
+\section{Results and Evaluation}
+
+Predictions are evaluated against actual completed season win percentages rather than betting company forecasts. The chronological split from the progress report is retained:
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrr}
+\hline
+Set & Target ending years & Examples & Mean label & Label standard deviation \\
+\hline
+Training & 2008–2020 & 390 & 0.4996 & 0.1558 \\
+Validation & 2021–2023 & 90 & 0.5000 & 0.1329 \\
+Test & 2024–2026 & 90 & 0.5000 & 0.1632 \\
+\hline
+\end{tabular}
+\end{table*}
+
+All teams from a target season remain in the same partition. These are continuous labels rather than classification categories. A fixed chronological holdout was used instead of shuffled cross validation.
+
+The main evaluation metrics remain mean squared error and mean absolute error:
+
+\[
+\operatorname{MSE}=\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2
+\]
+
+\[
+\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|
+\]
+
+MSE places greater weight on large mistakes and is the selection criterion. MAE is easier to interpret: an MAE of 0.10 represents ten percentage points of average absolute error. Test outputs also include RMSE, the square root of MSE, and RSS, which equals MSE multiplied by the number of examples. These metrics exclude regularization penalties.
+
+For each method–dataset combination, validation compares all fitted candidates on the same 90 examples. The model with the lowest validation MSE is recorded, and the overall choice is the lowest validation MSE across the comparisons.
+
+The original 23-feature Ridge model with $\alpha$ 300 remains best, with validation MSE 0.012879. The expanded and historical-summary Ridge models select $\alpha$ 1000 but have slightly higher validation MSEs of 0.013068 and 0.013145. The best LASSO and Random Forest validation MSEs are 0.013244 and 0.014160, respectively, both using existing features. Additional features and nonlinear models therefore did not improve the primary validation criterion within the tested configurations.
+
+The selected Ridge model produces the following test results:
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.50\columnwidth}rr}
+\hline
+Model using existing inputs & Test MSE & Test MAE \\
+\hline
+Previous-season baseline & 0.021561 & 0.113821 \\
+Training-mean baseline & 0.026350 & 0.135841 \\
+Ordinary linear regression & 0.017525 & 0.107396 \\
+Selected Ridge, $\alpha$ 300 & 0.017642 & 0.109535 \\
+\hline
+\end{tabular}
+\end{table}
+
+Ridge reduces test MSE by 18.2\% and MAE by 3.8\% compared with repeating the previous-season result. Its MAE represents approximately 10.95 percentage points of average error, or roughly nine wins over an 82-game season.
+
+Ridge also outperforms the validation-selected LASSO and Random Forest candidates on test MSE. However, ordinary linear regression has slightly lower test MSE and MAE despite worse validation performance. The validation based choice is retained, and this difference is reported rather than selecting another model after seeing test outcomes.
+
+The same historical test seasons were already examined during the progress report. The final experiments preserve that split and use validation for new choices, but this should not be described as a newly untouched test evaluation. The small number of seasons and repeated use of the validation period also limit how confidently these results can be generalized.
+
+\section{Progress}
+
+\section{Error Analysis}
+
+\section*{Team Contributions}
+Both group members contributed to all sections of the project in some way. The group members' primary endeavors are summarized below.
+\medskip
+
+Evan Burlaca(MacID: burlacae): Focused on data preprocessing and feature engineering. Worked on all parts of the progress report excluding the Introduction and Implementation sections (1 and 5).
+\medskip
+
+Rishab Shine(MacID: shiner): Focused on the train, validation, and test splits. Completed the Introduction and Implementation sections (1 and 5) of the progress report.
+
+% Bibliography entries for the entire Anthology, followed by custom entries
+%\bibliography{custom,anthology-overleaf-1,anthology-overleaf-2}
+
+% Custom bibliography entries only
+\bibliography{custom}
+
+% \appendix
+
+% \section{Example Appendix}
+% \label{sec:appendix}
+
+% This is an appendix.
+
+\end{document}

@@ -1,0 +1,10 @@
+{
+  "model": "ridge_alpha_300",
+  "dataset": "existing",
+  "n_examples": 90,
+  "mae": 0.1095352068261019,
+  "mean_error": -0.005010104762539167,
+  "median_abs_error": 0.09305327652986747,
+  "errors_above_0_2": 12,
+  "beats_previous_season_examples": 49
+}

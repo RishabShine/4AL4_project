@@ -140,3 +140,15 @@ validation MSE. Rerunning replaces only this run's test outputs.
 The same historical test seasons were already examined for the progress report.
 These final comparisons should be described with that history, and should not
 be used to repeatedly tune the model against test outcomes.
+
+## Error analysis
+
+```bash
+python3 scripts/analysis/analyse_errors.py --run final_v1
+```
+
+This script reads saved test predictions and generates label distributions,
+errors by season and actual outcome group, large-error examples, summary
+statistics, and two figures under `results/analysis/final_v1/`. It fits no models
+and makes no new selection. Target-based outcome groups are for retrospective
+analysis only. The final-report draft uses the generated PDF figures.
