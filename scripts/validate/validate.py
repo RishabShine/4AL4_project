@@ -1,16 +1,21 @@
+# Compare the saved progress-report candidates without changing their weights.
 """Compare the trained candidates on later seasons without refitting them.
 
-Run after train.py with: python3 scripts/validate.py --run v1
+Run after train.py with: python3 scripts/validate/validate.py --run v1
 """
 
 import argparse
 import hashlib
 import json
+import sys
+from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
 
+# The training helpers now live in the neighbouring train folder.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "train"))
 from train import IDENTIFIER_COLUMNS, ROOT, TRAIN_FILE, evaluate
 
 

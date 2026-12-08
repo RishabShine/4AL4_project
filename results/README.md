@@ -31,8 +31,8 @@ Saved model binaries are ignored by Git and can be regenerated through training.
 ## Extended alpha experiment
 
 ```bash
-.venv/bin/python scripts/train.py --run v2 --alphas 0.01 0.1 1 10 100 300 1000 3000 10000 100000
-.venv/bin/python scripts/validate.py --run v2
+.venv/bin/python scripts/train/train.py --run v2 --alphas 0.01 0.1 1 10 100 300 1000 3000 10000 100000
+.venv/bin/python scripts/validate/validate.py --run v2
 ```
 
 Training refuses to overwrite an existing run. Use a new name for a new
@@ -53,7 +53,7 @@ through both tuning runs, then evaluated separately as described below.
 ## Test evaluation
 
 ```bash
-.venv/bin/python scripts/test.py --run v2
+.venv/bin/python scripts/test/test.py --run v2
 ```
 
 The test script loads the validation-selected model from the saved run and calls

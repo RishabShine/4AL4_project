@@ -1,6 +1,9 @@
+# Progress-report baseline training: 23 features, ordinary regression, and Ridge (L2).
+# These candidates let us compare the final experiments with our original approach.
+
 """Fit regression candidates using only the training split.
 
-Run from the project root with: python3 scripts/train.py --run v1
+Run from the project root with: python3 scripts/train/train.py --run v1
 """
 
 import argparse
@@ -18,7 +21,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 TRAIN_FILE = ROOT / "data" / "preprocessed" / "train.csv"
 
 ALPHAS = [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]

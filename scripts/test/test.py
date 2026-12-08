@@ -1,16 +1,21 @@
+# Evaluate the chosen progress-report model and baselines without refitting.
 """Evaluate the validation-selected model without changing its weights.
 
-Run with: python3 scripts/test.py --run v2
+Run with: python3 scripts/test/test.py --run v2
 """
 
 import argparse
 import hashlib
 import json
+import sys
+from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
 
+# The training helpers now live in the neighbouring train folder.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "train"))
 from train import IDENTIFIER_COLUMNS, ROOT, TRAIN_FILE, evaluate
 
 
