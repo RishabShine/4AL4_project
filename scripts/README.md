@@ -6,10 +6,10 @@ installed in your Python environment.
 ## Dataset preparation
 
 ```bash
-python3 scripts/preprocess.py
-python3 scripts/preprocess_existing.py
-python3 scripts/preprocess_expanded.py
-python3 scripts/preprocess_trends.py
+python3 scripts/preprocess/preprocess.py
+python3 scripts/preprocess/preprocess_existing.py
+python3 scripts/preprocess/preprocess_expanded.py
+python3 scripts/preprocess/preprocess_trends.py
 ```
 
 `preprocess.py` contains the shared cleaning and historical-feature functions.
@@ -43,5 +43,46 @@ Training refuses to overwrite an existing run. Use a fresh run name to repeat
 an experiment if its training outputs are already present. Validation and test
 load the fitted models; neither refits their weights or scaling values.
 
-This change prepares the three feature-set datasets and organizes the original
-pipeline. New LASSO and tree training experiments have not been added or run yet.
+## Final training experiments
+
+```bash
+python3 scripts/train/train_ridge.py --run final_v1
+python3 scripts/train/train_lasso.py --run final_v1
+python3 scripts/train/train_random_forest.py --run final_v1
+```
+
+Each command trains on all three feature sets by default: `existing` (23 inputs),
+`expanded` (41), and `trends` (50). To train only one set, add `--datasets expanded`.
+The scripts follow the same loading, training, metric, and saving flow as the
+progress-report version. Common file handling and baselines live in `train.py`.
+
+- Ridge tries ten alphas from 0.01 to 100000, including 300 from the earlier search.
+- LASSO tries seven alphas from 0.0001 to 0.1 and records the number of nonzero
+  coefficients. Its alphas use a different scale from Ridge's objective.
+- Random Forest uses 200 trees with seed 42. It tries depths 3, 6, and 10 with
+  minimum leaf sizes 3 and 10. Trees do not require standardization.
+
+Ridge and LASSO fit a `StandardScaler` inside each training pipeline. Every run
+also includes ordinary linear regression and the training-mean baseline; metrics
+for the previous-season baseline are recorded without fitting. Training MSE and
+MAE describe fit only; they do not select a winner.
+
+Override grids with `--alphas`, `--max-depths`, or `--min-samples-leaf` as
+appropriate. Use a new `--run` name to preserve existing experiments.
+
+Outputs are grouped by run, method, and dataset:
+
+```text
+results/train/final_v1/ridge_l2/existing/metrics.csv
+results/train/final_v1/ridge_l2/existing/config.json
+models/final_v1/ridge_l2/existing/training_candidates.joblib
+```
+
+The other method names are `lasso_l1` and `random_forest`. Each model bundle saves
+feature order, source-data checksum, candidate settings, and fitted pipelines.
+The model binaries are ignored by Git. Run names `v1` and `v2` still refer to the
+original progress-report experiments.
+
+The current validation and test scripts still handle the progress-report layout.
+They have not yet been extended to compare the nested final-training runs. No
+final-version model selection or test evaluation is part of this training step.

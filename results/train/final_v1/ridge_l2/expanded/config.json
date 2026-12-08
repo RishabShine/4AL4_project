@@ -1,0 +1,179 @@
+{
+  "run": "final_v1",
+  "method": "ridge_l2",
+  "dataset": "expanded",
+  "parameters": {
+    "alphas": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      300.0,
+      1000.0,
+      3000.0,
+      10000.0,
+      100000.0
+    ]
+  },
+  "training_file": "data/preprocessed/expanded/train.csv",
+  "training_file_sha256": "e119f7ecd2d4f0d5e938f739bac7b0581c820072c9543bdbb12fe228063c7a5c",
+  "training_examples": 390,
+  "feature_columns": [
+    "win_pct_lag1",
+    "off_rating_lag1",
+    "def_rating_lag1",
+    "efg_pct_lag1",
+    "tov_pct_lag1",
+    "orb_pct_lag1",
+    "drb_pct_lag1",
+    "srs_lag1",
+    "pace_lag1",
+    "three_point_attempt_rate_lag1",
+    "ft_per_fga_lag1",
+    "opp_efg_pct_lag1",
+    "opp_tov_pct_lag1",
+    "win_pct_lag2",
+    "off_rating_lag2",
+    "def_rating_lag2",
+    "efg_pct_lag2",
+    "tov_pct_lag2",
+    "orb_pct_lag2",
+    "drb_pct_lag2",
+    "srs_lag2",
+    "pace_lag2",
+    "three_point_attempt_rate_lag2",
+    "ft_per_fga_lag2",
+    "opp_efg_pct_lag2",
+    "opp_tov_pct_lag2",
+    "win_pct_lag3",
+    "off_rating_lag3",
+    "def_rating_lag3",
+    "efg_pct_lag3",
+    "tov_pct_lag3",
+    "orb_pct_lag3",
+    "drb_pct_lag3",
+    "srs_lag3",
+    "pace_lag3",
+    "three_point_attempt_rate_lag3",
+    "ft_per_fga_lag3",
+    "opp_efg_pct_lag3",
+    "opp_tov_pct_lag3",
+    "win_pct_change",
+    "net_rating_change"
+  ],
+  "target_column": "target_win_pct",
+  "candidate_parameters": {
+    "training_mean_baseline": {
+      "constant": null,
+      "quantile": null,
+      "strategy": "mean"
+    },
+    "linear_regression": {
+      "copy_X": true,
+      "fit_intercept": true,
+      "n_jobs": null,
+      "positive": false
+    },
+    "ridge_alpha_0.01": {
+      "alpha": 0.01,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "ridge_alpha_0.1": {
+      "alpha": 0.1,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "ridge_alpha_1": {
+      "alpha": 1.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "ridge_alpha_10": {
+      "alpha": 10.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "ridge_alpha_100": {
+      "alpha": 100.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "ridge_alpha_300": {
+      "alpha": 300.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "ridge_alpha_1000": {
+      "alpha": 1000.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "ridge_alpha_3000": {
+      "alpha": 3000.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "ridge_alpha_10000": {
+      "alpha": 10000.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "ridge_alpha_100000": {
+      "alpha": 100000.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    }
+  }
+}

@@ -1,0 +1,10 @@
+dataset,method,model,alpha,split,mse,mae,max_depth,min_samples_leaf,n_estimators
+trends,random_forest,previous_season_baseline,,train,0.017458259363310472,0.10095941242068347,,,
+trends,random_forest,training_mean_baseline,,train,0.024200076234269886,0.13012801820799128,,,
+trends,random_forest,linear_regression,,train,0.012821500984607217,0.08955073445634489,,,
+trends,random_forest,forest_depth_3_leaf_3,,train,0.010836064074618774,0.08176082655906435,3.0,3.0,200.0
+trends,random_forest,forest_depth_3_leaf_10,,train,0.011159355321296758,0.0825517539514073,3.0,10.0,200.0
+trends,random_forest,forest_depth_6_leaf_3,,train,0.0052960530779525535,0.05668683659416953,6.0,3.0,200.0
+trends,random_forest,forest_depth_6_leaf_10,,train,0.008127730079857794,0.06958745721213483,6.0,10.0,200.0
+trends,random_forest,forest_depth_10_leaf_3,,train,0.003447118146967307,0.043782809639873986,10.0,3.0,200.0
+trends,random_forest,forest_depth_10_leaf_10,,train,0.00794271918064787,0.06866995581138274,10.0,10.0,200.0

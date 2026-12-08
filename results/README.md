@@ -68,3 +68,20 @@ prediction errors, equal to MSE times the number of examples). None includes
 the Ridge weight penalty. MSE and MAE are the main report metrics; RSS depends
 on sample count. The selected model and alpha are fixed before test evaluation.
 The observed test results should not guide further tuning of this experiment.
+
+## Final training runs
+
+The final experiments are saved separately under `train/final_v1/`, then grouped
+by method (`ridge_l2`, `lasso_l1`, or `random_forest`) and dataset (`existing`,
+`expanded`, or `trends`). Each folder contains `metrics.csv` and `config.json`.
+The matching fitted models are under `models/final_v1/<method>/<dataset>/`.
+
+All nine combinations use the same 390 training examples. Ridge and LASSO fit
+scaling only on these examples; Random Forest does not need scaling. The three
+feature sets contain 23, 41, and 50 inputs. Training metrics include the
+previous-season baseline, a training-mean predictor, ordinary linear regression,
+and the method-specific candidates. Baselines repeated across methods are the
+same comparisons, not separate independent experiments.
+
+No winner is chosen from training errors. Extending validation to compare these
+saved candidates is the next step; the old progress-report results are preserved.

@@ -1,5 +1,5 @@
-# Progress-report baseline training: 23 features, ordinary regression, and Ridge (L2).
-# These candidates let us compare the final experiments with our original approach.
+# progress-report baseline training: 23 features, ordinary regression, and ridge (l2).
+# the final training scripts also reuse the loading, baseline, and saving functions.
 
 """Fit regression candidates using only the training split.
 
@@ -25,12 +25,13 @@ ROOT = Path(__file__).resolve().parents[2]
 TRAIN_FILE = ROOT / "data" / "preprocessed" / "train.csv"
 
 ALPHAS = [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]
+DATASETS = ["existing", "expanded", "trends"]
 IDENTIFIER_COLUMNS = ["team_id", "team", "target_season"]
 TARGET_COLUMN = "target_win_pct"
 
 
-def load_training_data():
-    data = pd.read_csv(TRAIN_FILE)
+def load_training_data(train_file=TRAIN_FILE):
+    data = pd.read_csv(train_file)
 
     # team names and years identify the rows, the label must not become an input.
     X_train = data.drop(columns=IDENTIFIER_COLUMNS + [TARGET_COLUMN])
@@ -60,14 +61,14 @@ def training(X_train, y_train, alpha=None):
 
 
 def evaluate(y_true, y_pred):
-    # prediction errors, not adding the Ridge weight penalty.
+    # prediction errors, not adding the regularization penalty.
     return {
         "mse": mean_squared_error(y_true, y_pred),
         "mae": mean_absolute_error(y_true, y_pred),
     }
 
 
-def train_candidates(X_train, y_train, alphas):
+def baseline_candidates(X_train, y_train):
     models = {}
     rows = []
 
@@ -94,8 +95,23 @@ def train_candidates(X_train, y_train, alphas):
         **evaluate(y_train, mean_model.predict(X_train)),
     })
 
-    # train ordinary regression once, then a separate Ridge model for each alpha.
-    candidates = [("linear_regression", None)] + [
+    # ordinary regression is a trained baseline for each feature set.
+    model = training(X_train, y_train)
+    models["linear_regression"] = model
+    rows.append({
+        "model": "linear_regression",
+        "alpha": None,
+        "split": "train",
+        **evaluate(y_train, model.predict(X_train)),
+    })
+    return models, rows
+
+
+def train_candidates(X_train, y_train, alphas):
+    models, rows = baseline_candidates(X_train, y_train)
+
+    # train a separate ridge model for each alpha.
+    candidates = [
         (f"ridge_alpha_{alpha:g}", alpha) for alpha in alphas
     ]
     for name, alpha in candidates:
@@ -111,6 +127,63 @@ def train_candidates(X_train, y_train, alphas):
 
     # validation will compare them without refitting.
     return models, pd.DataFrame(rows)
+
+
+def run_training(args, method, trainer, parameters):
+    # share the file handling so each model script follows the same process.
+    if not args.run or any(character not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-" for character in args.run):
+        raise ValueError("Run names can contain only letters, numbers, underscores, and hyphens.")
+    datasets = list(dict.fromkeys(args.datasets))
+    if "alphas" in parameters:
+        alphas = parameters["alphas"]
+        if not all(np.isfinite(alpha) and alpha > 0 for alpha in alphas):
+            raise ValueError("Alphas must be positive finite numbers.")
+        parameters = {**parameters, "alphas": list(dict.fromkeys(alphas))}
+
+    # check every output first so a repeated command does not overwrite a run.
+    for dataset in datasets:
+        relative = Path(args.run) / method / dataset
+        model_file = ROOT / "models" / relative / "training_candidates.joblib"
+        results_dir = ROOT / "results" / "train" / relative
+        if model_file.exists() or results_dir.exists():
+            raise ValueError(f"Training run already exists: {relative}. Use a new --run name.")
+
+    for dataset in datasets:
+        train_file = ROOT / "data" / "preprocessed" / dataset / "train.csv"
+        X_train, y_train = load_training_data(train_file)
+        models, results = trainer(X_train, y_train, **parameters)
+        results.insert(0, "dataset", dataset)
+        results.insert(1, "method", method)
+
+        relative = Path(args.run) / method / dataset
+        model_file = ROOT / "models" / relative / "training_candidates.joblib"
+        results_dir = ROOT / "results" / "train" / relative
+        metadata = {
+            "run": args.run,
+            "method": method,
+            "dataset": dataset,
+            "parameters": parameters,
+            "training_file": train_file.relative_to(ROOT).as_posix(),
+            "training_file_sha256": hashlib.sha256(train_file.read_bytes()).hexdigest(),
+            "training_examples": len(X_train),
+            "feature_columns": X_train.columns.tolist(),
+            "target_column": TARGET_COLUMN,
+            "candidate_parameters": {
+                name: model.named_steps["regression"].get_params()
+                for name, model in models.items()
+            },
+        }
+        model_file.parent.mkdir(parents=True, exist_ok=True)
+        results_dir.mkdir(parents=True, exist_ok=True)
+        joblib.dump({"models": models, **metadata}, model_file)
+        results.to_csv(results_dir / "metrics.csv", index=False)
+        with (results_dir / "config.json").open("w") as file:
+            json.dump(metadata, file, indent=2)
+            file.write("\n")
+
+        print(f"{method}, {dataset}: trained {len(models)} models on {len(X_train)} examples with {X_train.shape[1]} features.")
+        print(f"Saved {results_dir.relative_to(ROOT)}/ and {model_file.relative_to(ROOT)}.")
+    print("Training only; validation will compare the candidates without refitting.")
 
 
 def main():

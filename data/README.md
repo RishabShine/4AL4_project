@@ -13,16 +13,16 @@ win percentage. The source uses ending years: 2024 means the 2023-24 season.
 Run these scripts from the project root:
 
 ```bash
-python3 scripts/preprocess_existing.py
-python3 scripts/preprocess_expanded.py
-python3 scripts/preprocess_trends.py
+python3 scripts/preprocess/preprocess_existing.py
+python3 scripts/preprocess/preprocess_expanded.py
+python3 scripts/preprocess/preprocess_trends.py
 ```
 
 Each saves `train.csv`, `validation.csv`, and `test.csv` inside its own folder:
 `data/preprocessed/existing/`, `data/preprocessed/expanded/`, or
 `data/preprocessed/trends/`. The original progress-report CSVs directly under
 `data/preprocessed/` are preserved. If setting up from raw data alone, first run
-`python3 scripts/preprocess.py` to produce those original reference files.
+`python3 scripts/preprocess/preprocess.py` to produce those original reference files.
 
 ## Feature definitions
 
@@ -66,5 +66,6 @@ current modern-season snapshot.
 inputs. `target_win_pct` is the label. All other columns are features. Source
 units are retained; scaling is learned later using only training examples.
 
-The existing training, validation, and test scripts still use the original
-23-feature CSVs. Comparing models on the new feature sets is the next step.
+The progress-report pipeline still uses the original 23-feature CSVs. The new
+`train_ridge.py`, `train_lasso.py`, and `train_random_forest.py` scripts in
+`scripts/train/` use these feature-set folders and save separate experiments.
