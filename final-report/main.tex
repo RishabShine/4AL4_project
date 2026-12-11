@@ -97,13 +97,7 @@ Many independent researchers and sports betting industry monoliths have invested
 2)  Jonah Mergler utilized 20 years of NBA team statistics to produce a classification model capable of predicting the next NBA season winner with an accuracy of a whopping 75\% on test data. \citep{Mergler2025}. Mergler "employed supervised learning techniques such as logistic regressions, LDA, QDA, KNN, random forests, gradient boosting, bagging and support vector machines" to classify potential champions. Ultimately Mergler's model predicted 3 NBA teams to be most likely to win the proceeding 2025 NBA championship. One of Mergler's predicted teams, the Oklahoma City Thunder, ended up victorious.
 \medskip
 
-3)  Teno Gonzalez Dos Santos and 3 other analysts conducted a variety of machine learning approaches in an attempt to predict game outcomes. \citep{GonzalezDosSantos2022}. Some of the methods they used included the Naive Bayes-based method (67\% accuracy), neural networks (74\% accuracy), maximum entropy principle-based approach(74\% accuracy), and more. They found that "the most
-significant feature influencing game outcome was deemed to be defensive rebounds. Other important factors were three-point percentage, free throws made, and total rebounds.".
-
-These findings were taken into account when formulating the dataset and conducting feature engineering.
-\medskip
-
-4)  In 2020, Cal Reynolds employed four different machine learning techniques to discover which technique produced the most accurate NBA win rate predictions for the 2021 NBA season. \citep{Reynolds2021}. Cal Reynolds tested:
+3)  In 2020, Cal Reynolds employed four different machine learning techniques to discover which technique produced the most accurate NBA win rate predictions for the 2021 NBA season. \citep{Reynolds2021}. Cal Reynolds tested:
 \begin{itemize}
 \item Linear Regression on a 2000-2020 Dataset
 \item Linear Regression on a 2010-2020 Dataset
@@ -113,12 +107,19 @@ These findings were taken into account when formulating the dataset and conducti
 The best performing model ended up being the linear regression model trained on the 2000-2020 dataset, with linear regression performed on the 2010-2020 dataset showing very similar performance.
 \medskip
 
-5)  In 2021, Christophe Brown attempted to employ Support Vector Machine models to predict NBA game outcomes. \citep{Brown2022}. Brown considered only team data, and produced a model that correctly predicted NBA games only 58.42\% of the time in the 2021-22 NBA season.
+4)  In 2021, Christophe Brown attempted to employ Support Vector Machine models to predict NBA game outcomes. \citep{Brown2022}. Brown considered only team data, and produced a model that correctly predicted NBA games only 58.42\% of the time in the 2021-22 NBA season.
 \medskip
 
-Apart from the independent analysts noted above, there are hundreds of sports betting companies that invest millions of dollars into extremely complex machine learning NBA prediction models. Unfortunately most of these companies do not reveal their machine learning model techniques to the public.
+5) Santos et al. trained a game-level classifier on ten seasons of NBA data and simulated entire seasons 10,000 times with it to predict champions and playoff results. \citep{GonzalezDosSantos2022}. They implemented logistic regression, linear SVMs, a multilayer perceptron, and a random forest. The random forest performed best, with 69.88\% game accuracy, and their simulations matched betting odds and outperformed ELO ratings.
+\medskip
 
+6) In 2019, Thabtah et al. conducted expirements utilizing Naïve Bayes, artificial neural networks, and decision trees for predicting NBA game results. \citep{Thabtah2019}. Their goal was to identify which features have the largest influence on game result prediction accuracy. They found defensive rebounds to be the most significant factor, with three-point percentage, free throws made, and total rebounds also showing significant influence on accuracy. These findings informed our feature selection - we chose to include rebounding percentages and shooting-efficiency statistics for this exact reason.
+\medskip
 
+7) Cheng et al. applied the maximum entropy principle to predict NBA playoff outcomes, an approach that reached a maximum of 74\% accuracy on seven seasons of data. \citep{Cheng2016}.
+\medskip
+
+8) In 2025, Alves and Barbosa employed logistic regression, Naïve Bayes, random forests, ridge regression classifiers, K-nearest neighbors, support vector machines, and stacking ensembles to predict NBA and WNBA game outcomes. \citep{Alves2025}. Their best reported accuracy was approximately 65.5\% for the NBA. This relatively low accuracy score shows just how difficult game prediction remains. Their inclusion of ridge and random forest models inspired our choice to compare regularized linear models against tree ensembles.
 
 
 \section{Dataset}
@@ -274,16 +275,85 @@ The same historical test seasons were already examined during the progress repor
 
 \section{Progress}
 
+Our plan from the progress report outlined two main areas to implement an improvement in accuracy for the final submission.
+\begin{enumerate}
+    \item  Experimenting with feature selection to determine which combination of features have the biggest impact on the accuracy of the model.
+    \item Incorporating player data into the model, such as the top three highest-performing players on each team, to capture how roster changes impact the performance of a season in addition to team-based data.
+\end{enumerate}
+We followed through with feature selection experimentation in a variety of ways, but decided against incorporating player data into the model for reasons listed below.
+\medskip
+
+\textbf{Feature selection and experimentation:}
+Our TA advised us to add and remove features to and from the model to observe the effect on model MSE and MAE. We fit and tested our model on three unique nested feature sets (23, 41, and 50 features), which was designed to test whether incorporating additional team statistics and explicit historical summaries (means, slopes, and standard deviations) improve model accuracy. We also added LASSO, whose L1 penalty can set coefficients exactly to zero and so acts as a built-in feature selector.
+The outcome of our feature selection experimentation differed from what we expected. The feature sets that incorporated additional team statistics performed worse than our original model. The original 23-feature Ridge model with $\alpha=300$ remained best on validation MSE at 0.012879, ahead of the expanded and historical-summary versions of validation MSE 0.013068 and 0.013145.
+\medskip
+
+\textbf{Player data and roster continuity:}
+We planned to add player features to our dataset because a team's trajectory may not hold according to historical team data if the team goes through a significant roster restructure. For this reason, it seems that incorporating player data in addition to team data into the dataset would allow for a model with improved accuracy.
+However, we ultimately decided against adding player data to the dataset. The main two reasons for this are noted below:
+
+\begin{itemize}
+    \item Very few of the related works we researched prior to our implementation utilized player data to produce a more accurate predictive model. Most of the related works either focused solely on team data, or noted that model performance was not maximized when player data was incorporated.
+    \item Player data surrounding each NBA team was not easily accessible and would have required a great deal of feature engineering.
+\end{itemize}
+\medskip
+
+\textbf{Other changes of course:}
+We broadened the model comparison beyond Ridge to include LASSO linear regression and Random Forest, producing nine method-dataset combinations for a total of nine experiments. This tested whether non-linear relationships and interactions would improve on a linear model. The performance shows that they did not, as the best Random Forest validation MSE was 0.014160.
+\medskip 
+In summary, the plan changed from improving the model through adding player-based data to systematically testing whether the available team-level information could be improved, and our finding is that our original Ridge model was already close to the best we could achieve with these inputs.
+
+
 \section{Error Analysis}
 
+We examined errors by comparing test MSE and MAE across all nine method-dataset combinations, as well as differences in error marked by season-to-season changes.
+
+Figure 1 shows test MAE by target season for the selected Ridge model, ordinary linear regression, and the previous-season baseline.
+
+Table 1 reports test MSE and MAE for all nine method-dataset combinations.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/errors_by_season.pdf}
+\caption{Test MAE (percentage points) by target season for the previous-season baseline, linear regression, and Ridge ($\alpha=300$), all using the existing 23 features.}
+\label{fig:mae_year}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\hline
+ & Existing & Expanded & Trends \\
+\hline
+Ridge & .0176 / .110 & .0184 / .114 & .0177 / .110 \\
+LASSO & .0188 / .114 & .0184 / .111 & .0183 / .111 \\
+Random Forest & .0194 / .118 & .0191 / .117 & .0185 / .114 \\
+\hline
+\end{tabular}
+\caption{Test MSE / MAE for all nine method-dataset combinations}
+\label{tab:all_models}
+\end{table}
+
+\medskip
+\textbf{What the models do well:} Every model we implemented outperforms both baseline metrics on test MSE. The worst of our models, Random Forest applied on the existing features, has a test MSE of 0.0194, which is still below the previous-season baseline of 0.0216 and the constant baseline of 0.0264. This shows that although our model is not performing at the level of most sports betting companies, it still is able to use data to predict more often then not the general trend an NBA team's win rate will follow as we move from one season to the next.
+
+\textbf{How the performance of the models differ:} Differences among the nine candidate models are relatively small. Test MSE ranges from 0.0176 using the best model to 0.0194 on the worst.
+It should also be noted that whereas Ridge does not benefit from the expanded or trend features (test MSEs of 0.0176, 0.0184, 0.0177), Random Forest improves steadily as features are added (0.0194, 0.0191, 0.0185). This is consistent with trees benefiting from explicit summaries such as standard deviations that they cannot easily compute themselves. Even so, it remains the weakest family, likely because there are only 390 training examples and noisy labels.
+
+\textbf{Patterns in model error:} If we observe the previous-season baseline we see that MAE gets worse in each successive test year, rising from roughly 10.3 to 11.1 to 12.7 points. This suggests that more recent seasons contain higher year-to-year volatility.
+This is visible in the MAE of all nine models, as they produce the largest errors in 2026. This indicates that some seasons are simply harder to predict, independent of the model.
+
+\textbf{Addressing the issues of the model:} These seasons of higher year-to-year volatility are not random coincidence. In fact they are indicative of seasons where drastic changes in NBA team's rosters occurred. Therefore, in order to address this pattern of larger error in more volatile years, it may be necessary to introduce player data into the dataset. Utilizing player data will allow the model to make predictions based on changes in team's rosters from year-to-year, and thereby theoretically unlock a huge branch of predictive power that has yet to be used in our model.
+
 \section*{Team Contributions}
-Both group members contributed to all sections of the project in some way. The group members' primary endeavors are summarized below.
+Both group members contributed to all sections of the final project in some way. The group members' primary endeavors are summarized below.
 \medskip
 
-Evan Burlaca(MacID: burlacae): Focused on data preprocessing and feature engineering. Worked on all parts of the progress report excluding the Introduction and Implementation sections (1 and 5).
+Evan Burlaca(MacID: burlacae): Focused on data preprocessing, feature engineering, and feature selection. Worked on sections 2, 7, 8, and 'references' of the final report.
 \medskip
 
-Rishab Shine(MacID: shiner): Focused on the train, validation, and test splits. Completed the Introduction and Implementation sections (1 and 5) of the progress report.
+Rishab Shine(MacID: shiner): Focused on the train, validation, and test splits. Worked on deciding which models to implement and producing relevant results. Worked on sections 3, 4, 5, 6 of the final report.
 
 % Bibliography entries for the entire Anthology, followed by custom entries
 %\bibliography{custom,anthology-overleaf-1,anthology-overleaf-2}
